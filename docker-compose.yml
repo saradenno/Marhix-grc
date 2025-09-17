@@ -6,9 +6,9 @@ services:
     image: postgres:15-alpine
     container_name: marhix-postgres
     environment:
-      POSTGRES_DB: marhix_db
-      POSTGRES_USER: marhix_user
-      POSTGRES_PASSWORD: marhix_dev_password_2024
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -44,16 +44,16 @@ services:
     image: fleetdm/fleet:latest
     container_name: marhix-fleet
     environment:
-      FLEET_MYSQL_ADDRESS: fleet-mysql:3306
-      FLEET_MYSQL_DATABASE: fleet
-      FLEET_MYSQL_USERNAME: fleet_user
-      FLEET_MYSQL_PASSWORD: fleet_dev_password_2024
-      FLEET_REDIS_ADDRESS: redis:6379
-      FLEET_SERVER_ADDRESS: 0.0.0.0:8080
-      FLEET_AUTH_JWT_KEY: "your-32-character-jwt-key-here!!"
-      FLEET_LOGGING_JSON: "true"
-      FLEET_OSQUERY_HOST_IDENTIFIER: "hostname"
-      FLEET_VULNERABILITIES_DATABASES_PATH: "/tmp/vulns"
+      FLEET_MYSQL_ADDRESS: ${FLEET_MYSQL_ADDRESS}
+      FLEET_MYSQL_DATABASE: ${FLEET_MYSQL_DATABASE}
+      FLEET_MYSQL_USERNAME: ${FLEET_MYSQL_USERNAME}
+      FLEET_MYSQL_PASSWORD: ${FLEET_MYSQL_PASSWORD}
+      FLEET_REDIS_ADDRESS: ${FLEET_REDIS_ADDRESS}
+      FLEET_SERVER_ADDRESS: ${FLEET_SERVER_ADDRESS}
+      FLEET_AUTH_JWT_KEY: ${FLEET_AUTH_JWT_KEY}
+      FLEET_LOGGING_JSON: ${FLEET_LOGGING_JSON}
+      FLEET_OSQUERY_HOST_IDENTIFIER: ${FLEET_OSQUERY_HOST_IDENTIFIER}
+      FLEET_VULNERABILITIES_DATABASES_PATH: ${FLEET_VULNERABILITIES_DATABASES_PATH}
     ports:
       - "8080:8080"
     depends_on:
@@ -75,10 +75,10 @@ services:
     image: mysql:8.0
     container_name: marhix-fleet-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root_dev_password_2024
-      MYSQL_DATABASE: fleet
-      MYSQL_USER: fleet_user
-      MYSQL_PASSWORD: fleet_dev_password_2024
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "3306:3306"
     volumes:
