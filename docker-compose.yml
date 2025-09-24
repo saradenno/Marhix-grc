@@ -1,4 +1,4 @@
-version: '3.8'
+docker compose yml:version: '3.8'
 
 services:
   # PostgreSQL Database (for your compliance data)
@@ -76,10 +76,8 @@ services:
       FLEET_LOGGING_JSON: "true"
       FLEET_OSQUERY_HOST_IDENTIFIER: "hostname"
       FLEET_VULNERABILITIES_DATABASES_PATH: "/tmp/vulns"
-      # DISABLE TLS FOR DEVELOPMENT
+      # FORCE HTTP ONLY
       FLEET_SERVER_TLS: "false"
-      FLEET_SERVER_CERT: ""
-      FLEET_SERVER_KEY: ""
     ports:
       - "8080:8080"
     depends_on:
@@ -93,14 +91,14 @@ services:
       echo 'Waiting for MySQL to be ready...' &&
       sleep 20 &&
       fleet prepare db --no-prompt &&
-      echo 'Database prepared, starting Fleet...' &&
-      fleet serve --server_tls=false"
+      echo 'Starting Fleet with HTTP...' &&
+      fleet serve"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
       interval: 30s
       timeout: 10s
       retries: 5
-
+    
   # FastAPI Backend (will build this next)
   # backend:
   #   build: ./backend
