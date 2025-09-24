@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Database configuration
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://marhix_user:marhix_dev_password_2024@localhost:5433/marhix_db")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://marhix_user:marhix_dev_password_2024@localhost:5432/marhix_db")
 FLEET_URL = os.getenv("FLEET_URL", "http://localhost:8080")
 FLEET_API_TOKEN = os.getenv("FLEET_API_TOKEN", "")
 
