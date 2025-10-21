@@ -45,3 +45,4 @@ pre-commit==3.6.0
 
 # Logging
 python-json-logger==2.0.7
+asyncpg==0.29.0

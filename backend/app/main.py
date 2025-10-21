@@ -72,8 +72,7 @@ async def lifespan(app: FastAPI):
         raise
     
     yield
-    
-    # Shutdown
+    # SHutdo
     if db_pool:
         await db_pool.close()
         logger.info("Database pool closed")
@@ -253,7 +252,7 @@ async def get_devices(db: asyncpg.Connection = Depends(get_db)):
         logger.error(f"Error fetching devices: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-# Get device by ID
+# Get device by ID Hierbij 
 @app.get("/api/v1/devices/{device_id}")
 async def get_device(device_id: str, db: asyncpg.Connection = Depends(get_db)):
     """Get specific device details"""
@@ -371,7 +370,7 @@ async def test_fleet_connection():
                 timeout=10.0
             )
             
-            if response.status_code == 200:
+            if response.status_code == 200: 
                 return {
                     "status": "success",
                     "message": "Connected to Fleet successfully",
